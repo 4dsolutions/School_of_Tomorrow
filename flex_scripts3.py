@@ -5,6 +5,7 @@ Created on Thurs Feb 13 2025
 
 @author: K. Urner
 
+Nov 29 2026: SuperDuper_RT (test15)
 Mar 27 2026: add Platonics (test11)
 Feb  7 2026: add A module
 Feb  5 2026: new tests
