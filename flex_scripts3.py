@@ -16,12 +16,13 @@ from flextegrity import pov_header, Cuboctahedron, Cube, Octahedron, RT, Amod
 from flextegrity import Tetrahedron, InvTetrahedron, RD, PD, Icosahedron
 from flextegrity import Edge, draw_edge, draw_poly, draw_vert, half, ORIGIN, PHI
 from qrays import Qvector, Vector, A, B, C, D
+from tetravolume import E
 
 # might become necessary
 # import numpy as np
 # import sympy as sy
 
-from sympy import sqrt as rt2, sin, cos
+from sympy import sqrt as rt2, sin, cos, Rational
 from mpmath import radians
 
 from itertools import permutations
@@ -724,6 +725,7 @@ def test11():
     brown_guy = PD()
     
     # write out
+    print("Writing...")
     with open("platonics.pov", "w") as T:
         T.write(pov_header) 
         T.write(CLOSEUP1)
@@ -915,7 +917,37 @@ def test14():
         draw_poly(pd, T)
         draw_poly(ic, T)
 
+def test15():
+    # volume 60 RT with volume 24 cube
+
+    super_rt = RT()
+    cu = Cube() * 2
+    rt_e     = RT() * (1/PHI) # hug ball
     
+    E2T   = (Rational(1,24) / E().ivm_volume()).simplify()
+    h     = (E2T ** Rational(1,3))
+    rt_t  = rt_e * h
+    rt_k  = rt_t * Rational(3,2)**(1/3)
+    superduper_rt = rt_k * 2
+    
+    print("rt_t         :", rt_t.volume.evalf())
+    print("rt_e         :", rt_e.volume.evalf())
+    print("rt_k         :", rt_k.volume.evalf())
+    print("super_rt     :", super_rt.volume.evalf()) 
+    print("superduper_rt:", superduper_rt.volume.evalf())
+    
+    # write out
+    with open("SuperDuperRT.pov", "w") as T:
+        T.write(pov_header)   
+
+        draw_poly(superduper_rt, T)
+        draw_poly(rt_k, T)
+        draw_poly(cu, T) 
+        draw_vert(ORIGIN, "T_Stone18", half, T, texture=True)
+        
 if __name__ == "__main__":
-    test14()
-                    
+    test15()
+          
+
+
+          
