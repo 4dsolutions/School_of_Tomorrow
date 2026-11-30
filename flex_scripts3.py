@@ -37,6 +37,21 @@ Evol = (rt2(2)/8) * (PHI ** -3)
 
 sfactor = Svol/Evol
 
+
+# adding a new camera creates a parsing warning as the default
+# header has a camera already. This is not a show-stopper.
+CLOSEUP = \
+"""
+// perspective (default) camera
+camera {
+  location  <0.1, 3.6, 0.1>
+  rotate    <20, 0, 20>
+  look_at   <0.0, 0.0,  0.2>
+  right     x*image_width/image_height
+}
+
+"""
+
 CLOSEUP1 = \
 """
 
@@ -63,12 +78,12 @@ camera {
 
 """
 
-CLOSEUP = \
+CLOSEUP3 = \
 """
+
 // perspective (default) camera
 camera {
-  location  <0.1, 3.6, 0.1>
-  rotate    <20, 0, 20>
+  location  <2.0/1.5, 2.6/1.5, 2.1/1.5>
   look_at   <0.0, 0.0,  0.2>
   right     x*image_width/image_height
 }
@@ -945,9 +960,72 @@ def test15():
         draw_poly(rt_k, T)
         draw_poly(cu, T) 
         draw_vert(ORIGIN, "T_Stone18", half, T, texture=True)
+
+def test16():
+    # two frame GIF showing RT_E vs RT_T
+
+    pink    =  "rgb <{}, {}, {}>".format(1, 105/255, 180/255)
+    
+    rt_e     = RT() * (1/PHI) # hug ball
+    rt_e.face_color = pink
+    
+    E2T   = (Rational(1,24) / E().ivm_volume()).simplify()
+    h     = (E2T ** Rational(1,3))
+    
+    rt_t  = rt_e * h
+    rt_t.face_color = pink
+   
+    rt_k  = rt_t * Rational(3,2)**(1/3)
+    rt_k.edge_color = pink
+    rt_k.edge_radius = 0.01
+
+    rd = RD() 
+    rd.edge_radius = 0.01 
+    
+    cu = Cube()
+    cu.edge_radius = 0.01     
+    
+    # write out
+    
+    with open("T_vs_E_00.pov", "w") as T:
+        T.write(pov_header)   
+        T.write(CLOSEUP3)
+
+        draw_vert(ORIGIN, "T_Stone18", half, T, texture=True)
+
+    with open("T_vs_E_01.pov", "w") as T:
+        T.write(pov_header)   
+        T.write(CLOSEUP3)
+        
+        draw_poly(rt_e, T, f=True, e=False, v=False)
+        draw_vert(ORIGIN, "T_Stone18", half, T, texture=True)
+
+    with open("T_vs_E_02.pov", "w") as T:
+        T.write(pov_header)   
+        T.write(CLOSEUP3)
+        
+        draw_poly(rt_t, T, f=True, e=False, v=False)
+        draw_vert(ORIGIN, "T_Stone18", half, T, texture=True)
+                
+    with open("T_vs_E_03.pov", "w") as T:
+        T.write(pov_header)   
+        T.write(CLOSEUP3)
+        
+        draw_poly(rt_k, T, f=False, e=True, v=False)
+        draw_poly(rd,   T, f=False, e=True, v=False)
+        draw_vert(ORIGIN, "T_Stone18", half, T, texture=True)
+                
+    with open("T_vs_E_04.pov", "w") as T:
+        T.write(pov_header)   
+        T.write(CLOSEUP3)
+        
+        draw_poly(rt_k, T, f=False, e=True, v=False)
+        draw_poly(cu,   T, f=False, e=True, v=False)
+        draw_vert(ORIGIN, "T_Stone18", half, T, texture=True)
+                
         
 if __name__ == "__main__":
-    test15()
+    test16()
           
 
 

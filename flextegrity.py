@@ -29,6 +29,8 @@ the edges (vector pairs, connecting endpoints).
 
 self.edges = self._distill()
 
+Nov  30, 2026:  fix face writer to repeat final point
+Nov  30, 2026:  round to 10 decimal places for POV-Ray output
 Feb  24, 2026:  add omnitriangulation for a STL -> 3D printer pipeline
 Feb   7, 2026:  add Amod as a Polyhedron
 Apr  29, 2025:  prettify, shorten E,F,G,H to -A,-B,-C,-D
@@ -47,7 +49,6 @@ Sept 19, 2021:  altered to work with new qray.py
 from qrays import Qvector, Vector
 import sympy as sy  
 from sympy import sqrt as rt2
-import json
 from itertools import permutations, cycle
 
 three = sy.Integer(3)
@@ -56,7 +57,8 @@ one   = sy.Integer(1)
 half  = sy.Rational(1, 2)
 zero  = sy.Integer(0)
 
-PHI = (one + rt2(5))/two
+PHI   = (one + rt2(5))/two
+root5 = rt2(5)
 
 ORIGIN = Qvector((zero, zero, zero, zero))
 A = Qvector((one, zero, zero, zero))
@@ -199,7 +201,7 @@ class Edge:
 
 def draw_vert(v, c, r, t, *, texture = False): 
     v = v.xyz
-    x,y,z = float(v.x), float(v.y), float(v.z)
+    x,y,z = round(float(v.x),10), round(float(v.y),10), round(float(v.z),10)
     data = "< %s, %s, %s >" % (x,y,z), float(r), c
     if not texture:
         template = ("sphere { %s, %s texture "
@@ -235,10 +237,10 @@ def draw_face(p, f, c, t, *, texture = False):
     """
     data = ""
     num_points = len(f)
-    for v in f:
+    for v in f + tuple(f[0]): # repeat start point at the end
         coords = p.vertexes[v].xyz
         x,y,z = float(coords.x), float(coords.y), float(coords.z)
-        data += "< %s, %s, %s > " % (x, y, z)
+        data += "< %s, %s, %s > " % (round(x,10), round(y,10), round(z,10))
     
     if not texture:
         template = ("polygon { %s, %s texture "
@@ -270,9 +272,13 @@ def draw_edge(e, c, r, t, *, texture=False):
 
     """
     v = e.v0.xyz
-    v0 = "< %s, %s, %s >" % (float(v.x), float(v.y), float(v.z))
+    v0 = "< %s, %s, %s >" % (round(float(v.x),10), 
+                             round(float(v.y),10), 
+                             round(float(v.z),10))
     v = e.v1.xyz
-    v1 = "< %s, %s, %s >" % (float(v.x), float(v.y), float(v.z))
+    v1 = "< %s, %s, %s >" % (round(float(v.x),10), 
+                             round(float(v.y),10), 
+                             round(float(v.z),10))
     data = (v0, v1, float(r), c)
     if not texture:
         template = ("cylinder { %s, %s, %s texture "
@@ -621,6 +627,9 @@ class PD (Polyhedron):
         icosa_midedge = ((Wi + Qi)/two).length()
         cross_wise = control/PHI * half
         sk = rt2(icosa_midedge**2 + cross_wise**2) # scale factor
+        # Experimenting with new sk expressions
+        # sk = (1 + root5)**sy.Rational(3,2) * rt2(3 * root5 + 15) / (12 * rt2(2 + root5))
+        # sk = (4 * rt2(6 + 3 * root5)) / ((1 + root5)**sy.Rational(3, 2) * rt2(root5 + 5))
         self.vertexes = dict(osw = sk * (Oi + Wi + Si).unit_vector(),
                              osz = sk * (Oi + Zi + Si).unit_vector(),
                              pyz = sk * (Zi + Pi + Yi).unit_vector(),
