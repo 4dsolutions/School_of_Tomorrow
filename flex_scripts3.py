@@ -1006,21 +1006,28 @@ def test16():
         
         draw_poly(rt_t, T, f=True, e=False, v=False)
         draw_vert(ORIGIN, "T_Stone18", half, T, texture=True)
-                
+
     with open("T_vs_E_03.pov", "w") as T:
         T.write(pov_header)   
         T.write(CLOSEUP3)
         
         draw_poly(rt_k, T, f=False, e=True, v=False)
-        draw_poly(rd,   T, f=False, e=True, v=False)
         draw_vert(ORIGIN, "T_Stone18", half, T, texture=True)
-                
+                                
     with open("T_vs_E_04.pov", "w") as T:
         T.write(pov_header)   
         T.write(CLOSEUP3)
         
-        draw_poly(rt_k, T, f=False, e=True, v=False)
-        draw_poly(cu,   T, f=False, e=True, v=False)
+        draw_poly(rt_k, T, f=False, e=True,  v=False)
+        draw_poly(rd,   T, f=True,  e=False, v=False)
+        draw_vert(ORIGIN, "T_Stone18", half, T, texture=True)
+                
+    with open("T_vs_E_05.pov", "w") as T:
+        T.write(pov_header)   
+        T.write(CLOSEUP3)
+        
+        draw_poly(rt_k, T, f=False, e=True,  v=False)
+        draw_poly(cu,   T, f=True,  e=False, v=False)
         draw_vert(ORIGIN, "T_Stone18", half, T, texture=True)
                 
         

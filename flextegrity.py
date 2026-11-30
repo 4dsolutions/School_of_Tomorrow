@@ -236,7 +236,7 @@ def draw_face(p, f, c, t, *, texture = False):
 
     """
     data = ""
-    num_points = len(f)
+    num_points = len(f) + 1
     for v in f + tuple(f[0]): # repeat start point at the end
         coords = p.vertexes[v].xyz
         x,y,z = float(coords.x), float(coords.y), float(coords.z)
