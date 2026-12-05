@@ -143,6 +143,7 @@ https://docs.google.com/presentation/d/1ynde13tnMAu7EelfVuQVTFDUWGYBcRDRmtkMu4LI
 
 
 @author:  K. Urner, 4D Solutions, (M) MIT License
+ Dec 05, 2026: fix docstring typos
  Feb 02, 2026: named Qvector((0,0,0,0)) ORIGIN as in other modules
  Nov 06, 2025: implement length2 which works independently of norm0, add a test
  Oct 07, 2025: restore Tom Ace Qvector qrotA and test it at flex_scripts3.test1
