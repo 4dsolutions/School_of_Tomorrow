@@ -114,12 +114,12 @@ is shown as face diagonals of a 3-volumed cube,
 with edges length 2nd root of 2. As discussed in
 my Quadray slides (Google deck [1]), we envision
 2nd and 3rd powering differently than usual: 
-with trianglar and tetrahedral models respectively.
+with triangular and tetrahedral models respectively.
 
 To accommodate this propensity to switch back
 and forth between D=1 and D=2 (2R) -- D for 
 diameter -- I added DIAM and RAD as module globals
-starting at the end of 2024. All lenghts basically
+starting at the end of 2024. All lengths basically
 halve or double, while volumes and areas stay the
 same, as it's only the length unit that's affected.
 Like going from inches to half-inches, yet a cup
