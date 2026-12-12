@@ -1029,10 +1029,99 @@ def test16():
         draw_poly(rt_k, T, f=False, e=True,  v=False)
         draw_poly(cu,   T, f=True,  e=False, v=False)
         draw_vert(ORIGIN, "T_Stone18", half, T, texture=True)
-                
+
+def test17():
+    # RT_E expanded by rt2 -> faces flush with 2F vol 24 cube
+    
+    pink     = "rgb <{}, {}, {}>".format(1, 105/255, 180/255)
+    
+    rt_e     = RT() * (1/PHI) # hug ball
+    rt_flush = rt_e * rt2(2)
+    rt_flush.radius_color = "rgb <0, 1, 0>"
+    rt_flush.edge_radius = 0.01
+
+    E2T   = (Rational(1,24) / E().ivm_volume()).simplify()
+    h     = (E2T ** Rational(1,3))
+    
+    rt_t  = rt_e * h
+   
+    rt_k  = rt_t * Rational(3,2)**(1/3)
+    rt_k.edge_color = "rgb <0, 0, 1>"
+    rt_k.edge_radius = 0.01
+
+    cu = Cube()
         
+    cu24 = Cube() * 2
+    cu24.edge_radius = 0.01
+    cu24.edge_color = pink             
+
+    with open("rt_flush.pov", "w") as T:
+        T.write(pov_header)   
+        T.write(CLOSEUP3)
+
+        draw_vert(ORIGIN, "T_Stone18", half, T, texture=True)
+        draw_poly(cu,   T, f=True,  e=False, v=False)
+        draw_poly(rt_k, T, f=False, e=True,  v=False)        
+        draw_poly(rt_flush, T, f=False, e=True,  v=False)
+        draw_poly(cu24,   T, f=False,  e=True, v=False)
+
+def test18():
+    # 12 volume 3 cubes around 1, with RT 7.5 in each
+    
+    from flextegrity import O,P,Q,R,S,T,U,V,W,X,Y,Z
+    
+    # pink     = "rgb <{}, {}, {}>".format(1, 105/255, 180/255)
+    
+    rt_e     = RT() * (1/PHI) # hug ball
+    rt_flush = rt_e * rt2(2)
+    rt_flush.radius_color = "rgb <0, 1, 0>"
+    rt_flush.edge_radius = 0.01
+
+    E2T   = (Rational(1,24) / E().ivm_volume()).simplify()
+    h     = (E2T ** Rational(1,3))
+    
+    rt_t  = rt_e * h
+   
+    rt_k  = rt_t * Rational(3,2)**(1/3)
+    rt_k.edge_color = "rgb <0, 0, 1>"
+    rt_k.edge_radius = 0.01
+
+    cu = Cube()
+    cu.edge_radius = 0.01
+    
+    cuO = cu + O
+    cuP = cu + P
+    cuQ = cu + Q 
+    cuR = cu + R
+    cuS = cu + S
+    cuT = cu + T 
+    cuU = cu + U
+    cuV = cu + V
+    cuW = cu + W
+    cuX = cu + X
+    cuY = cu + Y       
+    cuZ = cu + Z            
+
+    with open("IVM_cubes_01.pov", "w") as T:
+        T.write(pov_header)   
+
+        draw_vert(ORIGIN, "T_Stone18", half, T, texture=True)
+        
+        for shape in (cu, cuO, cuP, cuQ, cuR, cuS, cuT, cuU, cuV, cuW, cuX, cuY, cuZ):
+            shape.edge_radius = 0.01
+            draw_poly(shape, T, f=False,  e=True, v=False)       
+
+    with open("IVM_cubes_02.pov", "w") as T:
+        T.write(pov_header)   
+
+        draw_poly(rt_k, T, f=False, e=True,  v=False)
+        
+        for shape in (cu, cuO, cuP, cuQ, cuR, cuS, cuT, cuU, cuV, cuW, cuX, cuY, cuZ):
+            draw_poly(shape, T, f=False,  e=True, v=False)       
+        
+            
 if __name__ == "__main__":
-    test16()
+    test18()
           
 
 
