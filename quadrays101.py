@@ -1,18 +1,23 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Created on Thu Dec 17 07:24:29 2026
-
-@author: kirbyurner
 
 Simplified Quadray Coordinates with all the essentials:
     26 predefined vectors A-Z
     Volume from Lengths
     Volume from Coordinates
     
-    The goal here is to keep it minimal, stripped, but with
-    essentials and fleshed out enough to promote interactive 
-    play at the console to enable the included demo or demos
+    A goal here is to keep it minimal, stripped, but with
+    all the essentials and fleshed out enough to promote 
+    interactive play at the console as well as to enable 
+    the included demo or demos
+
+
+Created on Thu Dec 17 07:24:29 2026
+@author: kirbyurner
+MIT License
+
+Dec   17, 2026: initialized, based on much older source code
 """
 
 from sympy import sqrt as rt2, Matrix, Rational, Integer
