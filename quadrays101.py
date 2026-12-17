@@ -5,7 +5,10 @@ Created on Thu Dec 17 07:24:29 2026
 
 @author: kirbyurner
 
-Simplified Quadray Coordinates with all the essentials
+Simplified Quadray Coordinates with all the essentials:
+    26 predefined vectors A-Z
+    Volume from Lengths
+    Volume from Coordinates
 """
 
 from sympy import sqrt as rt2, Matrix, Rational, Integer
@@ -27,6 +30,8 @@ root2 = rt2(2)
 root5 = rt2(5)
 PHI   = (one + rt2(5))/two
 sfactor = 20/(5 * rt2(2) * PHI**2) # VE/icosa vol ratio
+
+Syn3 = rt2(Rational(9,8))
 
 DIAM = one # comment out if DIAM = two
 # DIAM = two
@@ -225,11 +230,16 @@ def demo1():
     for lbl, length in zip(("ab","ac", "ad", "bc", "cd", "bd"),lengths):
         print(f"{lbl}: {length}")
     
-    print("Its tetravolume is:")
+    print("Its IVM volume is:")
     print(GdJ(*lengths))    
     print("Double checking:")
-    print(qvolume(turtle0, turtle1, turtle2, turtle3))
-
+    ivm_volume = qvolume(turtle0, turtle1, turtle2, turtle3)
+    print(ivm_volume)
+    print("Its XYZ volume is:")
+    xyz_volume = ivm_volume * 1/Syn3
+    print(xyz_volume.evalf(10))
+    print("IVM:XYZ: ", (ivm_volume / xyz_volume).evalf(10))
+    
     
 if __name__ == "__main__":
     demo1()
