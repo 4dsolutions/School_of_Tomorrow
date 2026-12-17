@@ -1,0 +1,235 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+Created on Thu Dec 17 07:24:29 2026
+
+@author: kirbyurner
+
+Simplified Quadray Coordinates with all the essentials
+"""
+
+from sympy import sqrt as rt2, Matrix, Rational, Integer
+import sympy as sp
+from operator import add, neg
+from collections import namedtuple
+from random import choice
+
+XYZ = namedtuple("xyz_vector", "x y z")
+IVM = namedtuple("ivm_vector", "a b c d")
+
+zero  = Integer(0)
+half  = Rational(1, 2)
+one   = Integer(1)
+two   = Integer(2)
+three = Integer(3)
+
+root2 = rt2(2)
+root5 = rt2(5)
+PHI   = (one + rt2(5))/two
+sfactor = 20/(5 * rt2(2) * PHI**2) # VE/icosa vol ratio
+
+DIAM = one # comment out if DIAM = two
+# DIAM = two
+RAD  = DIAM / 2
+
+class Qvector:
+    """Quadray vector"""
+
+    def __init__(self, arg):
+        """Initialize a vector at an (a,b,c,d)"""
+        self.coords = self.norm(arg)
+        self.a, self.b, self.c, self.d = self.coords
+
+    def __repr__(self):
+        return repr(self.coords)
+
+    def norm(self, arg):
+        """Normalize such that 4-tuple all non-negative members."""
+        minarg = min(arg)
+        return IVM(arg[0] - minarg, 
+                   arg[1] - minarg, 
+                   arg[2] - minarg, 
+                   arg[3] - minarg)
+ 
+    def __eq__(self, other):
+        return self.coords == other.coords
+
+    def __mul__(self, scalar):
+        """Return vector (self) * scalar."""
+        newcoords = [scalar * dim for dim in self.coords]
+        return type(self)(newcoords)
+
+    __rmul__ = __mul__ # allow scalar * vector
+
+    def __truediv__(self,scalar):
+        """Return vector (self) * 1/scalar"""        
+        return self.__mul__(1/scalar)
+    
+    def __add__(self,v1):
+        """Add a vector to this vector, return a vector""" 
+        newcoords = tuple(map(add, v1.coords, self.coords))
+        return type(self)(newcoords)
+        
+    def __sub__(self,v1):
+        """Subtract vector from this vector, return a vector"""
+        return self.__add__(-v1)
+    
+    def __neg__(self):      
+        """Return a vector, the negative of this one."""
+        return type(self)(tuple(map(neg, self.coords)))
+
+    def length(self):
+        """
+        https://grunch.net/synergetics/quadintro.html
+        uses canonical normalization and distance formula for DIAM=2
+        so a half factor added for DIAM=1 default
+        """
+        a,b,c,d = self.coords
+        return DIAM * half * sp.sqrt(sp.Rational(3,2) * (a**2 + b**2 + c**2 + d**2)  
+                                     - (a*b + a*c + a*d + b*c + b*d + c*d))
+
+    def xyz(self):
+        """
+        Return self as an xyz Vector (Qvector -> Vector)
+        """
+        return (self.a * Vector(( root2/4,  root2/4,  root2/4)) + 
+                self.b * Vector((-root2/4, -root2/4,  root2/4)) + 
+                self.c * Vector((-root2/4,  root2/4, -root2/4)) + 
+                self.d * Vector(( root2/4, -root2/4, -root2/4)))
+
+ORIGIN = Qvector((zero, zero, zero, zero))
+A = Qvector((one, zero, zero, zero))
+B = Qvector((zero, one, zero, zero))
+C = Qvector((zero, zero, one, zero))
+D = Qvector((zero, zero, zero ,one))
+
+E,F,G,H     = -A, -B, -C, -D
+I,J,K,L,M,N = A+B, A+C, A+D, B+C, B+D, C+D
+O,P,Q,R,S,T = I+J, I+K, I+L, I+M, N+J, N+K
+U,V,W,X,Y,Z = N+L, N+M, J+L, L+M, M+K, K+J
+    
+class Vector:
+    """
+    Stub XYZ vector -- just a data structure
+    """
+
+    def __init__(self, arg):
+        """Initialize a vector at an (x,y,z)"""
+        self.xyz = XYZ(*arg)
+
+    def __repr__(self):
+        return repr(self.xyz)
+
+    def __mul__(self, scalar):
+        """Return vector (self) * scalar."""
+        newcoords = [scalar * dim for dim in self.xyz]
+        return type(self)(newcoords)
+
+    __rmul__ = __mul__ # allow scalar * vector
+
+    def __truediv__(self,scalar):
+        """Return vector (self) * 1/scalar"""        
+        return self.__mul__(1.0/scalar)
+    
+    def __add__(self,v1):
+        """Add a vector to this vector, return a vector""" 
+        newcoords = map(add, v1.xyz, self.xyz)
+        return type(self)(newcoords)
+        
+    def quadray(self):
+        """
+        Return self as a quadray Vector (Vector -> Qvector)
+        """ 
+        return (self.x * Qvector((root2, 0, 0, root2)) + 
+                self.y * Qvector((root2, 0, root2, 0)) + 
+                self.z * Qvector((root2, root2, 0, 0)))
+                   
+def GdJ(a, b, c, d, e, f):
+    "Gerald de Jong"
+    a2,b2,c2,d2,e2,f2 = [x**2 for x in (a, b, c, d, e, f)] # 2nd power us
+
+    _open   = sum((a2 * b2 * e2, 
+                   a2 * b2 * f2, 
+                   a2 * c2 * d2,  
+                   a2 * c2 * e2, 
+                   a2 * d2 * e2, 
+                   a2 * e2 * f2,
+                   b2 * c2 * d2, 
+                   b2 * c2 * f2, 
+                   b2 * d2 * f2, 
+                   b2 * e2 * f2, 
+                   c2 * d2 * e2, 
+                   c2 * d2 * f2))
+    
+    _closed = sum((a2 * b2 * d2, 
+                   a2 * c2 * f2, 
+                   b2 * c2 * e2, 
+                   d2 * e2 * f2))
+
+    _oppo   = sum((a2 * e2 * (a2 + e2),
+                   b2 * f2 * (b2 + f2),
+                   c2 * d2 * (c2 + d2)))
+    
+    return rt2((_open - _closed - _oppo)/2) * (1/DIAM**3) # D = 1D or 2R
+
+def qvolume(q0, q1, q2, q3):
+    """
+    Construct a 5x5 matrix per Tom Ace
+    """
+    M = Matrix([
+        q0.coords + (1,),
+        q1.coords + (1,),
+        q2.coords + (1,),
+        q3.coords + (1,),
+        [1,1,1,1,0]])
+    return (abs(M.det())/4) # that's it!
+
+def demo1():
+    """
+    generate a random IVM tetrahedron from the 12 VE rays, report
+    """
+    turtle0 = ORIGIN
+    turtle1 = ORIGIN
+    turtle2 = ORIGIN
+    turtle3 = ORIGIN
+
+    cubocta_vecs = O,P,Q,R,S,T,U,V,W,X,Y,Z
+    
+    for jump in range(100):
+        turtle0 = turtle0 + choice(cubocta_vecs)
+        turtle1 = turtle1 + choice(cubocta_vecs)        
+        turtle2 = turtle2 + choice(cubocta_vecs)
+        turtle3 = turtle3 + choice(cubocta_vecs)
+    
+    lengths = ((turtle0 - turtle1).length(),
+               (turtle0 - turtle2).length(),
+               (turtle0 - turtle3).length(),
+               (turtle1 - turtle2).length(),
+               (turtle2 - turtle3).length(),
+               (turtle3 - turtle1).length())
+
+    print()
+    print("The CCP tet has coordinates:")
+    print("IVM:")
+    print(turtle0, 
+          turtle1, 
+          turtle2, 
+          turtle3, sep="\n")
+    print("XYZ:")    
+    print(turtle0.xyz(), 
+          turtle1.xyz(), 
+          turtle2.xyz(), 
+          turtle3.xyz(), sep="\n")
+    print()
+    print("The CCP tet has lengths:") 
+    for lbl, length in zip(("ab","ac", "ad", "bc", "cd", "bd"),lengths):
+        print(f"{lbl}: {length}")
+    
+    print("Its tetravolume is:")
+    print(GdJ(*lengths))    
+    print("Double checking:")
+    print(qvolume(turtle0, turtle1, turtle2, turtle3))
+
+    
+if __name__ == "__main__":
+    demo1()
