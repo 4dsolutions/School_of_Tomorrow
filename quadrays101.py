@@ -9,11 +9,15 @@ Simplified Quadray Coordinates with all the essentials:
     26 predefined vectors A-Z
     Volume from Lengths
     Volume from Coordinates
+    
+    The goal here is to keep it minimal, stripped, but with
+    essentials and fleshed out enough to promote interactive 
+    play at the console to enable the included demo or demos
 """
 
 from sympy import sqrt as rt2, Matrix, Rational, Integer
 import sympy as sp
-from operator import add, neg
+from operator import add, neg, mul
 from collections import namedtuple
 from random import choice
 
@@ -90,8 +94,9 @@ class Qvector:
         so a half factor added for DIAM=1 default
         """
         a,b,c,d = self.coords
-        return DIAM * half * sp.sqrt(sp.Rational(3,2) * (a**2 + b**2 + c**2 + d**2)  
-                                     - (a*b + a*c + a*d + b*c + b*d + c*d))
+        return DIAM * half * rt2(sp.Rational(3,2) 
+                                 * (a**2 + b**2 + c**2 + d**2)  
+                                 - (a*b + a*c + a*d + b*c + b*d + c*d))
 
     def xyz(self):
         """
@@ -115,7 +120,7 @@ U,V,W,X,Y,Z = N+L, N+M, J+L, L+M, M+K, K+J
     
 class Vector:
     """
-    Stub XYZ vector -- just a data structure
+    XYZ vector -- improved since version 1.0
     """
 
     def __init__(self, arg):
@@ -140,6 +145,19 @@ class Vector:
         """Add a vector to this vector, return a vector""" 
         newcoords = map(add, v1.xyz, self.xyz)
         return type(self)(newcoords)
+
+    def unit(self):
+        return self.__mul__(one/self.length())
+
+    def dot(self,v1):
+        """
+        Return scalar dot product of this with another vector.
+        """
+        return sum(map(mul , v1.xyz, self.xyz))
+
+    def length(self):
+        """Return this vector's length in R units or D units"""
+        return DIAM * rt2(self.dot(self))
         
     def quadray(self):
         """
