@@ -11,12 +11,15 @@ Simplified Quadray Coordinates with all the essentials:
     all the essentials and fleshed out enough to promote 
     interactive play at the console as well as to enable 
     the included demo or demos
+    
+    For visuals:  https://flic.kr/s/aHBqjDeyg1 (Flick album)
 
 
 Created on Thu Dec 17 07:24:29 2026
 @author: kirbyurner
 MIT License
 
+Dec   19, 2026: add demo2 
 Dec   17, 2026: initialized, based on much older source code
 """
 
