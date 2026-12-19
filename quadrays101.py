@@ -262,7 +262,50 @@ def demo1():
     xyz_volume = ivm_volume * 1/Syn3
     print(xyz_volume.evalf(10))
     print("IVM:XYZ: ", (ivm_volume / xyz_volume).evalf(10))
+
+def demo2():
+    """
+    Express the A module vertexes in terms of Qvectors
+    and compute its volume of 1/24 using the Ace matrix
+    """
+    # vertexes
+    amod_E  = ORIGIN              # origin (E) = center tetrahedron
+    amod_C  = B                   # to vertex (C), choose Qvector B
+    amod_D  = (B + C)/two         # to mid-edge D of BC on tetra base 
+    amod_F  = (B + C + D)/three   # to face-center of base F
     
+    coords = (amod_E, amod_C, amod_D, amod_F)
     
+    # apex E to base F, C, D
+    EF = amod_F
+    CE = B
+    DE = amod_D
+    
+    # around the base, F, C, D
+    CF = amod_C - amod_F
+    CD = amod_C - amod_D
+    DF = amod_D - amod_F
+    
+    lengths = [v.length() for v in (EF, CE, DE, CF, CD, DF)]
+    
+    print()
+    print("The A module has coordinates:")
+    print(*coords, sep="\n")
+    print()
+    print("The A module has lengths:") 
+    for lbl, length in zip(("EF","CE", "DE", "CF", "CD", "DF"), 
+                           lengths):
+        print(f"{lbl}: {length}") 
+
+    print("Its IVM volume is:")
+    print(GdJ(*lengths))    
+    print("Double checking:")
+    ivm_volume = qvolume(amod_E, amod_C, amod_D, amod_F)
+    print(ivm_volume)
+    print("Its XYZ volume is:")
+    xyz_volume = ivm_volume * 1/Syn3
+    print(xyz_volume.evalf(10))
+    print("IVM:XYZ: ", (ivm_volume / xyz_volume).evalf(10))
+        
 if __name__ == "__main__":
-    demo1()
+    demo2()
