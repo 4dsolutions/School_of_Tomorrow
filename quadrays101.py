@@ -19,7 +19,7 @@ Created on Thu Dec 17 07:24:29 2026
 @author: kirbyurner
 MIT License
 
-Dec   20, 2026: add demo3
+Dec   20, 2026: add demo0, demo3
 Dec   19, 2026: add demo2 
 Dec   17, 2026: initialized, based on much older source code
 """
@@ -216,6 +216,20 @@ def qvolume(q0, q1, q2, q3):
         [1,1,1,1,0]])
     return (abs(M.det())/4) # that's it!
 
+def demo0():
+    """
+    unit volume home base tetrahedron
+    """
+    print()
+    print("Home Base Tet Volume:")
+    ivm_volume = qvolume(A,B,C,D)
+    print(f"Tom Ace matrix method: {ivm_volume}")
+
+    lengths = [q.length() for q in (A-B, A-C, A-D, B-C, C-D, B-D)]
+    ivm_volume = GdJ(*lengths)
+    print(f"Gerald de Jong method: {ivm_volume}")
+
+    
 def demo1():
     """
     generate a random IVM tetrahedron from the 12 VE rays, report
@@ -351,6 +365,7 @@ def demo3():
                 
 if __name__ == "__main__":
     # select demo by uncommenting it
+    demo0()
     # demo1()
     # demo2()
-    demo3()
+    # demo3()
