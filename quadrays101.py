@@ -12,7 +12,7 @@ Simplified Quadray Coordinates with all the essentials:
     interactive play at the console as well as to enable 
     the included demo or demos
     
-    For visuals:  https://flic.kr/s/aHBqjDeyg1 (Flick album)
+    For visuals:  https://flic.kr/s/aHBqjDeyg1 (Flickr album)
 
 
 Created on Thu Dec 17 07:24:29 2026
@@ -40,8 +40,8 @@ three = Integer(3)
 
 root2 = rt2(2)
 root5 = rt2(5)
-PHI   = (one + rt2(5))/two
-sfactor = 20/(5 * rt2(2) * PHI**2) # VE/icosa vol ratio
+PHI   = (one + root5)/two
+sfactor = 20/(5 * root2 * PHI**2) # VE/icosa vol ratio
 
 Syn3 = rt2(Rational(9,8))
 
@@ -309,6 +309,20 @@ def demo2():
     xyz_volume = ivm_volume * 1/Syn3
     print(xyz_volume.evalf(10))
     print("IVM:XYZ: ", (ivm_volume / xyz_volume).evalf(10))
-        
-if __name__ == "__main__":
+
+def demo3():
+    global DIAM, RAD
+    
+    DIAM = two
+    RAD  = DIAM/two
+    
     demo2()
+    
+    DIAM = one
+    RAD  = DIAM/two
+            
+if __name__ == "__main__":
+    # select demo by uncommenting it
+    demo1()
+    # demo2()
+    # demo3()
