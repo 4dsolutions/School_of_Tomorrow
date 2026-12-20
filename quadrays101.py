@@ -19,6 +19,7 @@ Created on Thu Dec 17 07:24:29 2026
 @author: kirbyurner
 MIT License
 
+Dec   20, 2026: add demo3
 Dec   19, 2026: add demo2 
 Dec   17, 2026: initialized, based on much older source code
 """
@@ -311,18 +312,45 @@ def demo2():
     print("IVM:XYZ: ", (ivm_volume / xyz_volume).evalf(10))
 
 def demo3():
+    """change DIAM from 1 (default) to 2 and back"""
+    
     global DIAM, RAD
     
     DIAM = two
     RAD  = DIAM/two
     
-    demo2()
+    print()
+    # lengths double as unit is only half as long
+    for lbl, qv in zip(('A','B','C','D'), (A,B,C,D)):
+        print(f"DIAM = 2; {lbl}.length() = {qv.length()}")
+    # xyz coords unchanged
+    for lbl, qv in zip(('A','B','C','D'), (A,B,C,D)):
+        print(f"DIAM = 2; {lbl}.xyz() = {qv.xyz()}") 
+    # Vector lengths match Qvector lengths
+    for lbl, qv in zip(('A','B','C','D'), (A,B,C,D)):
+        print(f"DIAM = 2; {lbl}.xyz().length() = {qv.xyz().length()}") 
+        
+    demo2() # volumes unaffected (A module demo)
     
+    # back to defaults
     DIAM = one
     RAD  = DIAM/two
-            
+    
+    print()
+    # lengths half what they were as unit twice as long
+    for lbl, qv in zip(('A','B','C','D'), (A,B,C,D)):
+        print(f"DIAM = 1; {lbl}.length() = {qv.length()}")
+    # xyz coords unchanged
+    for lbl, qv in zip(('A','B','C','D'), (A,B,C,D)):
+        print(f"DIAM = 1; {lbl}.xyz() = {qv.xyz()}")
+    # Vector lengths match Qvector lengths
+    for lbl, qv in zip(('A','B','C','D'), (A,B,C,D)):
+        print(f"DIAM = 2; {lbl}.xyz().length() = {qv.xyz().length()}") 
+
+    demo2() # volumes unaffected (A module demo)
+                
 if __name__ == "__main__":
     # select demo by uncommenting it
-    demo1()
+    # demo1()
     # demo2()
-    # demo3()
+    demo3()
