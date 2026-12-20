@@ -222,14 +222,13 @@ def demo0():
     """
     print()
     print("Home Base Tet Volume:")
-    ivm_volume = qvolume(A,B,C,D)
-    print(f"Tom Ace matrix method: {ivm_volume}")
+    ivm_volume = qvolume(A,B,C,D) # = 1
+    print(f"Tom Ace matrix method: {ivm_volume}") 
 
     lengths = [q.length() for q in (A-B, A-C, A-D, B-C, C-D, B-D)]
-    ivm_volume = GdJ(*lengths)
-    print(f"Gerald de Jong method: {ivm_volume}")
+    ivm_volume = GdJ(*lengths)    # = 1
+    print(f"Gerald de Jong method: {ivm_volume}") 
 
-    
 def demo1():
     """
     generate a random IVM tetrahedron from the 12 VE rays, report
@@ -344,6 +343,7 @@ def demo3():
     for lbl, qv in zip(('A','B','C','D'), (A,B,C,D)):
         print(f"DIAM = 2; {lbl}.xyz().length() = {qv.xyz().length()}") 
         
+    demo0() # home base tet
     demo2() # volumes unaffected (A module demo)
     
     # back to defaults
@@ -359,13 +359,14 @@ def demo3():
         print(f"DIAM = 1; {lbl}.xyz() = {qv.xyz()}")
     # Vector lengths match Qvector lengths
     for lbl, qv in zip(('A','B','C','D'), (A,B,C,D)):
-        print(f"DIAM = 2; {lbl}.xyz().length() = {qv.xyz().length()}") 
+        print(f"DIAM = 1; {lbl}.xyz().length() = {qv.xyz().length()}") 
 
+    demo0() # home base tet
     demo2() # volumes unaffected (A module demo)
                 
 if __name__ == "__main__":
     # select demo by uncommenting it
-    demo0()
+    # demo0()
     # demo1()
     # demo2()
-    # demo3()
+    demo3()
