@@ -177,7 +177,13 @@ class Vector:
                 self.z * Qvector((root2, root2, 0, 0)))
                    
 def GdJ(a, b, c, d, e, f):
-    "Gerald de Jong"
+    """
+    Gerald de Jong volume from lengths
+    https://youtu.be/aucACotE4sQ
+    
+    see tetravolume.py for Piero della Francesca and Cayley-Menger
+    algorithms for volume from lengths, as modified by Syn3
+    """
     a2,b2,c2,d2,e2,f2 = [x**2 for x in (a, b, c, d, e, f)] # 2nd power us
 
     _open   = sum((a2 * b2 * e2, 
