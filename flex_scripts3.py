@@ -1118,10 +1118,71 @@ def test18():
         
         for shape in (cu, cuO, cuP, cuQ, cuR, cuS, cuT, cuU, cuV, cuW, cuX, cuY, cuZ):
             draw_poly(shape, T, f=False,  e=True, v=False)       
+
+def test19():
+    """Three concentric RTs:  RT_E, RT_T, RT_X"""
+
+    pink    = "rgb <{}, {}, {}>".format(1, 105/255, 180/255)
+    orange  = "rgb <{}, {}, {}>".format(1, 128/255, 0)
+    magenta = "rgb <{}, {}, {}>".format(1, 0, 1)
+    
+    rt   = RT() # an RT is born, now lets rescale its edges...
+    rt_e = rt * (1/PHI)  # unit radius, hugs IVM ball
+    rt_t = rt_e * Rational(2,3)**Rational(1,3) * (PHI/rt2(2)) # volume 5
+    rt_x = rt_t * half ** Rational(1,3) # volume 2.5
+
+    cu = Cube() # volume 3 (default green)
+    co = Cuboctahedron() * Rational(1,2) # volume 2.5 (default yellow)
+    
+    for shape in rt_e, rt_t, rt_x, cu, co: # thin wires
+        shape.edge_radius = 0.01
         
+    rt_e.edge_color = orange
+    rt_t.edge_color = magenta
+    rt_x.edge_color = pink
+        
+    with open("RTs_vista.pov", "w") as T:
+        T.write(pov_header)   
+        T.write(CLOSEUP3) # camera position
+        
+        # show wireframes only
+        draw_poly(rt_e, T, f=False, e=True,  v=False)
+        draw_poly(rt_t, T, f=False, e=True,  v=False)
+        draw_poly(rt_x, T, f=False, e=True,  v=False)
+        draw_poly(cu,   T, f=False, e=True,  v=False)
+        draw_poly(co,   T, f=False, e=True,  v=False)
+
+def test20():
+    """Three concentric RTs:  RT_E, RT_T, RT_X"""
+
+    pink    = "rgb <{}, {}, {}>".format(1, 105/255, 180/255)
+   
+    rt   = RT() # an RT is born, now lets rescale its edges...
+    rt_e = rt * (1/PHI)  # unit radius, hugs IVM ball
+    rt_t = rt_e * Rational(2,3)**Rational(1,3) * (PHI/rt2(2)) # volume 5
+    rt_k = rt_t * Rational(3,2) ** Rational(1,3) # volume 7.5
+    rt_x = rt_t * half ** Rational(1,3) # volume 2.5
+    
+    cu = Cube() # volume 3 (default green)
+    co = Cuboctahedron() * Rational(1,2) # volume 2.5 (default yellow)
+    
+    for shape in rt_k, rt_x, cu, co: # thin wires
+        shape.edge_radius = 0.01
+        
+    rt_k.edge_color = pink
+        
+    with open("RTs_vista.pov", "w") as T:
+        T.write(pov_header)   
+        T.write(CLOSEUP3) # camera position
+        
+        # show wireframes only except show faces for rt_x
+        draw_poly(rt_k, T, f=False, e=True,  v=False)
+        draw_poly(rt_x, T, f=True,  e=True,  v=False)
+        draw_poly(cu,   T, f=False, e=True,  v=False)
+        draw_poly(co,   T, f=False, e=True,  v=False)
             
 if __name__ == "__main__":
-    test18()
+    test20()
           
 
 

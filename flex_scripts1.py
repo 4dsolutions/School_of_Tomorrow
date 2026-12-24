@@ -171,6 +171,40 @@ def test6b():
     draw_poly(cu_2F, out)
     draw_vert(ORIGIN, "T_Stone18", half, out, texture=True)
     out.close()
+
+def test6c():
+    """
+    SuperDuperRT corner-holds the same cube RT_IW phi up is flush against. 
+    I should do a picture...
+    """
+    out = open("exhibit_9.pov", "w")
+    out.write(pov_header)
+    
+    # Icosa with edges sfactor = S/E
+    icosaWithin = Icosahedron() * half * sfactor # D=1 (volume 60S + 20s3)
+    octa = Octahedron()              # corresponding octa edges D
+    rt = RT() * half * sfactor * PHI # blow up corresponding RT by PHI
+    cu_2F = Cube() * 2               # 2F Cube
+    
+    pink    = "rgb <{}, {}, {}>".format(1, 105/255, 180/255)
+   
+    rt   = RT() # an RT is born, now lets rescale its edges...
+    rtff = RT() * half * sfactor * PHI  # blow up corresponding RT by PHI
+    rt_e = rt * (1/PHI)  # unit radius, hugs IVM ball
+    rt_t = rt_e * sy.Rational(2,3) ** sy.Rational(1,3) * (PHI/rt2(2)) # volume 5
+    rt_k = rt_t * sy.Rational(3,2) ** sy.Rational(1,3) # volume 7.5
+    superduper_rt = rt_k * 2
+    superduper_rt.edge_color = pink
+    
+    for shape in icosaWithin, octa, rtff, cu_2F, superduper_rt:
+        shape.edge_radius = 0.02
+        
+    draw_poly(icosaWithin, out)
+    draw_poly(octa, out)
+    draw_poly(cu_2F, out)
+    draw_poly(rtff, out)
+    draw_poly(superduper_rt, out)
+    out.close()
     
 def test7():
     out = open("ico_pd.pov", "w")
@@ -238,5 +272,5 @@ def test10():
     out.close()
 
 if __name__ == "__main__":
-    test10()
+    test6c()
     
