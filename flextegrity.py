@@ -29,6 +29,7 @@ the edges (vector pairs, connecting endpoints).
 
 self.edges = self._distill()
 
+Dec  27, 2026:  added ϕ for forward compatibility
 Nov  30, 2026:  fix face writer to repeat final point
 Nov  30, 2026:  round to 10 decimal places for POV-Ray output
 Feb  24, 2026:  add omnitriangulation for a STL -> 3D printer pipeline
@@ -57,7 +58,7 @@ one   = sy.Integer(1)
 half  = sy.Rational(1, 2)
 zero  = sy.Integer(0)
 
-PHI   = (one + rt2(5))/two
+PHI = ϕ = (one + rt2(5))/two
 root5 = rt2(5)
 
 ORIGIN = Qvector((zero, zero, zero, zero))
