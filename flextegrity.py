@@ -29,6 +29,7 @@ the edges (vector pairs, connecting endpoints).
 
 self.edges = self._distill()
 
+Dec  29, 2026:  allowed synonyms for some polys
 Dec  27, 2026:  added ϕ for forward compatibility
 Nov  30, 2026:  fix face writer to repeat final point
 Nov  30, 2026:  round to 10 decimal places for POV-Ray output
@@ -954,7 +955,14 @@ class Struts(Polyhedron):
                 pass
                 # print("Not found")
         return keep     
-        
+
+# allowable synonyms for some of the polys (equating class names)
+Tet   = Tetra = Four_eyes = Tetrahedron
+Octa  = Octahedron
+RT_E3 = RT_D = SuperRT = RT
+Icosa = Icosa_D = Icosahedron 
+CO    = CO_D  = Cuboctahedron
+
 g = permutations((2,1,1,0))
 unique = {p for p in g}  # set comprehension
 
