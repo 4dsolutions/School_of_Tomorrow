@@ -57,6 +57,7 @@ three = sy.Integer(3)
 two   = sy.Integer(2)
 one   = sy.Integer(1)
 half  = sy.Rational(1, 2)
+third = sy.Rational(1, 3)
 zero  = sy.Integer(0)
 
 PHI = ϕ = (one + rt2(5))/two
@@ -957,11 +958,12 @@ class Struts(Polyhedron):
         return keep     
 
 # allowable synonyms for some of the polys (equating class names)
-Tet   = Tetra = Four_eyes = Tetrahedron
-Octa  = Octahedron
-RT_E3 = RT_D = SuperRT = RT
-Icosa = Icosa_D = Icosahedron 
-CO    = CO_D  = Cuboctahedron
+Tet    = Tetra = Four_eyes = Tetra_D = Tetrahedron # edges = Diameter
+DuoTet = Cube_D = Cube # D for face diagonal
+Octa   = Octa_D = Octahedron
+RT_E3  = RT_D = SuperRT = RT
+Icosa  = Icosa_D = Icosahedron 
+CO     = CO_D  = Cuboctahedron
 
 g = permutations((2,1,1,0))
 unique = {p for p in g}  # set comprehension

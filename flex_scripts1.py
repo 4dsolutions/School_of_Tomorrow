@@ -78,7 +78,7 @@ def test4():
     doubled when R=1 vs 0.5.
     """
     f = open("testing123.pov", "w")
-    f.write(pov_header)
+    f.write(pov_header) 
     octa = 2 * Octahedron()
     co = Cuboctahedron()
     ico = Icosahedron() * sfactor
@@ -93,20 +93,19 @@ def test4():
     
 def test5():
     """
-    Same as above, but once RT is faces flush with 
-    containing cube, enlarge is very slightly to 
-    force its diamond faces to protrude and show 
-    up clearly against the 2F cube faces background
+    RT_FF is RT faces flush with Cube_24. To reach it, we shrink it
+    by half to edges R, then expand it slightly by 1.08... to make
+    it the RT corresponding to (the parent of) the IcosaWithin (the
+    Icosa inscribed in the Octa_4).
     """
-    f = open("marble_polys.pov", "w")
-    f.write(pov_header)
-    rt = RT() * sfactor * PHI * 1.01 # push out faces a bit more
-    rt.face_color = "T_Stone18"
-    cu = 4 * Cube()
-    cu.face_color = "T_Stone17"
-    draw_poly(rt, f, v=False, e=False, f=True, texture=True)
-    draw_poly(cu, f, v=False, e=False, f=True, texture=True)
-    f.close()
+    with open("marble_polys.pov", "w") as T:
+        T.write(pov_header) 
+        rt = RT() * half * sfactor * PHI * 1.01 # push out faces a bit more
+        rt.face_color = "T_Stone18"
+        cu = 2 * Cube()
+        cu.face_color = "T_Stone17"
+        draw_poly(rt, T, v=False, e=False, f=True, texture=True)
+        draw_poly(cu, T, v=False, e=False, f=True, texture=True)
 
 def test6():
     """
@@ -120,13 +119,13 @@ def test6():
     out.write(pov_header)
     # Icosa with edges sfactor = S/E
     icosaWithin = Icosahedron() * half * sfactor # D=1 (volume 60S + 20s3)
-    octa = Octahedron()              # corresponding octa edges D
-    rt = RT() * half * sfactor * PHI  # blow up corresponding RT by PHI
-    cu_2F = Cube() * 2               # 2F Cube
+    octa  = Octahedron()               # corresponding octa edges D
+    rt_ff = RT() * half * sfactor * PHI  # blow up corresponding RT by PHI
+    cu_2F = Cube() * 2                # 2F Cube
     draw_poly(icosaWithin, out)
     draw_poly(octa, out)
     draw_poly(cu_2F, out)
-    draw_poly(rt, out)
+    draw_poly(rt_ff, out)
     out.close()
 
 def test6a():
@@ -272,5 +271,5 @@ def test10():
     out.close()
 
 if __name__ == "__main__":
-    test6c()
+    test6()
     

@@ -15,7 +15,8 @@ Feb 19 2025: import PHI as sympy object vs using math.sqrt
 
 from flextegrity import pov_header, Cuboctahedron, Cube, Octahedron, RT, Amod
 from flextegrity import Tetrahedron, InvTetrahedron, RD, PD, Icosahedron
-from flextegrity import Edge, draw_edge, draw_poly, draw_vert, half, ORIGIN, PHI
+from flextegrity import Edge, draw_edge, draw_poly, draw_vert
+from flextegrity import third, half, ORIGIN, PHI
 from qrays import Qvector, Vector, A, B, C, D
 from tetravolume import E
 
@@ -1180,9 +1181,65 @@ def test20():
         draw_poly(rt_x, T, f=True,  e=True,  v=False)
         draw_poly(cu,   T, f=False, e=True,  v=False)
         draw_poly(co,   T, f=False, e=True,  v=False)
-            
+
+def test21():
+    """
+    The RTs in our subway map: 
+    RT_60   {rt_60}
+    RT_FF   {rt_ff}
+    RT_E3   {rt_e3}
+    RT_E    {rt_e}
+    RT_T    {rt_t}
+    RT_IW   {rt_iw}
+    RT_CO_R {rt_co_r} 
+
+    Markers:
+
+    VE_R    {co_r}        
+    Cube_3  {cube_3} (DuoTet)
+    VE_D    {co_d}
+    Cube_24 {cube_24}
+    """
+    
+    rt_E3   = RT()             # a SuperRT is born...
+    rt_E    = rt_E3 * (1/PHI)  
+    rt_R    = RT()  * half
+    
+    rt_IW   = rt_R  * sfactor
+    rt_T    = rt_E  * (2 * third) ** third * (PHI/rt2(2)) # volume 5
+    rt_K    = rt_T  * (3 * half)  ** third # volume 7.5
+    rt_FF   = rt_IW * PHI  
+    rt_60   = rt_FF * PHI 
+    
+    cube_3  = Cube() 
+    co_D    = Cuboctahedron() 
+    co_R    = co_D * half
+    cube_24 = Cube() * 2
+    
+    print(
+    f"""
+    The RTs in our subway map: 
+        
+    RT_60   {rt_60.volume.evalf():20,f}  {rt_60.volume}
+    RT_FF   {rt_FF.volume.evalf():20,f}  {rt_FF.volume}
+    RT_E3   {rt_E3.volume.evalf():20,f}  {rt_E3.volume}
+    RT_K    {rt_K.volume.evalf() :20,f}  {rt_K.volume}
+    RT_E    {rt_E.volume.evalf() :20,f}  {rt_E.volume}
+    RT_T    {rt_T.volume.evalf() :20,f}  {rt_T.volume}
+    RT_IW   {rt_IW.volume.evalf():20,f}  {rt_IW.volume}
+    RT_R    {rt_R.volume.evalf() :20,f}  {rt_R.volume} 
+
+    VE and Cube grid markers:
+
+    VE_R    {co_R.volume         :20,f}  {co_R.volume}        
+    cube_3  {cube_3.volume       :20,f}  {cube_3.volume} (DuoTet)
+    VE_D    {co_D.volume         :20,f}  {co_D.volume}
+    cube_24 {cube_24.volume      :20,f}  {cube_24.volume}
+    """
+    )
+               
 if __name__ == "__main__":
-    test20()
+    test21()
           
 
 
