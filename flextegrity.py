@@ -29,6 +29,7 @@ the edges (vector pairs, connecting endpoints).
 
 self.edges = self._distill()
 
+Dec  31, 2026:  replace RT and Icosa vertexes with simplified Qvectors
 Dec  29, 2026:  allowed synonyms for some polys
 Dec  27, 2026:  added ϕ for forward compatibility
 Nov  30, 2026:  fix face writer to repeat final point
@@ -60,8 +61,8 @@ half  = sy.Rational(1, 2)
 third = sy.Rational(1, 3)
 zero  = sy.Integer(0)
 
-PHI = ϕ = (one + rt2(5))/two
 root5 = rt2(5)
+PHI = ϕ = (one + root5)/two
 
 ORIGIN = Qvector((zero, zero, zero, zero))
 A = Qvector((one, zero, zero, zero))
@@ -94,13 +95,27 @@ def phi_rect(v0, v1):
     return (gold + (offset * control/two),
             gold - (offset * control/two))
 
-# icosahedral points
-Zi, Yi = phi_rect(Z, Y)
-Wi, Xi = phi_rect(W, X)
-Ri, Vi = phi_rect(R, V)
-Oi, Si = phi_rect(O, S)
-Ti, Ui = phi_rect(T, U)
-Pi, Qi = phi_rect(P, Q)
+# icosahedral points (not simplified)
+#Zi, Yi = phi_rect(Z, Y)
+#Wi, Xi = phi_rect(W, X)
+#Ri, Vi = phi_rect(R, V)
+#Oi, Si = phi_rect(O, S)
+#Ti, Ui = phi_rect(T, U)
+#Pi, Qi = phi_rect(P, Q)
+
+# icosahedral points (simplified)
+Zi = Qvector((rt2(2)*ϕ**2/2, 0, rt2(2)/2, rt2(2)*ϕ/2)) 
+Yi = Qvector((rt2(2)*ϕ/2, rt2(2)/2, 0, rt2(2)*ϕ**2/2))
+Wi = Qvector((rt2(2)/2, rt2(2)*ϕ/2, rt2(2)*ϕ**2/2, 0))
+Xi = Qvector((0, rt2(2)*ϕ**2/2, rt2(2)*ϕ/2, rt2(2)/2))
+Ri = Qvector((rt2(2)/2, rt2(2)*ϕ**2/2, 0, rt2(2)*ϕ/2))
+Vi = Qvector((0, rt2(2)*ϕ/2, rt2(2)/2, rt2(2)*ϕ**2/2))
+Oi = Qvector((rt2(2)*ϕ**2/2, rt2(2)/2, rt2(2)*ϕ/2, 0)) 
+Si = Qvector((rt2(2)*ϕ/2, 0, rt2(2)*ϕ**2/2, rt2(2)/2))
+Ti = Qvector((rt2(2)/2, 0, rt2(2)*ϕ/2, rt2(2)*ϕ**2/2)) 
+Ui = Qvector((0, rt2(2)/2, rt2(2)*ϕ**2/2, rt2(2)*ϕ/2))
+Pi = Qvector((rt2(2)*ϕ**2/2, rt2(2)*ϕ/2, 0, rt2(2)/2)) 
+Qi = Qvector((rt2(2)*ϕ/2, rt2(2)*ϕ**2/2, rt2(2)/2, 0))
 
 class Polyhedron:
     """
@@ -712,6 +727,27 @@ class RT (Polyhedron):
                              suw = sk * (Ui + Si + Wi).unit_vector(),
                              oqw = sk * (Wi + Qi + Oi).unit_vector(),
                              opz = sk * (Oi + Zi + Pi).unit_vector())
+        
+        self.vertexes = dict(osw = Qvector((rt2(2)*ϕ/2, rt2(2)/(2*ϕ), rt2(10)/2, 0)),
+                             osz = Qvector((rt2(10)/2, 0,  rt2(2)*ϕ/2, rt2(2)/(2*ϕ))),
+                             pyz = Qvector((rt2(10)/2,  rt2(2)/(2*ϕ), 0, rt2(2)*ϕ/2)),
+                             tyz = Qvector((rt2(2)*ϕ/2, 0, rt2(2)/(2*ϕ), rt2(10)/2)),
+                             tuv = Qvector((0, rt2(2)/(2*ϕ), rt2(2)*ϕ/2, rt2(10)/2)),
+                             stu = Qvector((rt2(2)/(2*ϕ),  0,  rt2(10)/2, rt2(2)*ϕ/2)),
+                             qwx = Qvector((rt2(2)/(2*ϕ), rt2(10)/2, rt2(2)*ϕ/2,  0)),
+                             uwx = Qvector((0, rt2(2)*ϕ/2, rt2(10)/2, rt2(2)/(2*ϕ))),
+                             opq = Qvector((rt2(10)/2, rt2(2)*ϕ/2, rt2(2)/(2*ϕ), 0)),
+                             pqr = Qvector((rt2(2)*ϕ/2, rt2(10)/2, 0, rt2(2)/(2*ϕ))),
+                             rvy = Qvector((rt2(2)/(2*ϕ), rt2(2)*ϕ/2,  0, rt2(10)/2)),
+                             rvx = Qvector((0, rt2(10)/2, rt2(2)/(2*ϕ), rt2(2)*ϕ/2)),
+                             stz = Qvector((rt2(2), 0, rt2(2), rt2(2))),
+                             tvy = Qvector((0, 0, 0, rt2(2))),
+                             pry = Qvector((rt2(2), rt2(2), 0, rt2(2))),
+                             qrx = Qvector((0, rt2(2), 0, 0)),
+                             uvx = Qvector((0, rt2(2), rt2(2), rt2(2))),
+                             suw = Qvector((0, 0, rt2(2), 0)),
+                             oqw = Qvector((rt2(2), rt2(2), rt2(2),  0)),
+                             opz = Qvector((rt2(2), 0, 0, 0)))
         
         self.vertexes.update(dict(
                              o =  Oi,

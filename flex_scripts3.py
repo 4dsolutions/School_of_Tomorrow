@@ -24,7 +24,7 @@ from tetravolume import E
 # import numpy as np
 # import sympy as sy
 
-from sympy import sqrt as rt2, sin, cos, Rational
+from sympy import sqrt as rt2, sin, cos, Rational, Symbol, simplify
 from mpmath import radians
 
 from itertools import permutations
@@ -1221,8 +1221,8 @@ def test21():
     The RTs in our subway map: 
         
     RT_60   {rt_60.volume.evalf():20,f}  {rt_60.volume}
-    RT_FF   {rt_FF.volume.evalf():20,f}  {rt_FF.volume}
     RT_E3   {rt_E3.volume.evalf():20,f}  {rt_E3.volume}
+    RT_FF   {rt_FF.volume.evalf():20,f}  {rt_FF.volume}
     RT_K    {rt_K.volume.evalf() :20,f}  {rt_K.volume}
     RT_E    {rt_E.volume.evalf() :20,f}  {rt_E.volume}
     RT_T    {rt_T.volume.evalf() :20,f}  {rt_T.volume}
@@ -1231,15 +1231,80 @@ def test21():
 
     VE and Cube grid markers:
 
-    VE_R    {co_R.volume         :20,f}  {co_R.volume}        
-    cube_3  {cube_3.volume       :20,f}  {cube_3.volume} (DuoTet)
-    VE_D    {co_D.volume         :20,f}  {co_D.volume}
-    cube_24 {cube_24.volume      :20,f}  {cube_24.volume}
+    VE_R    {co_R.volume}        
+    cube_3  {cube_3.volume} (DuoTet)
+    VE_D    {co_D.volume}
+    cube_24 {cube_24.volume}
     """
     )
-               
+
+def test22():
+    import pandas as pd
+    
+    rt_e3 = RT()
+    rt_e3_verts = [(k, (v.a, v.b, v.c, v.d)) 
+                   for (k, v) in rt_e3.vertexes.items()]
+    
+    dfalg = pd.DataFrame(columns=['Vert', 'a', 'b', 'c', 'd']) # empty
+    dfdec = pd.DataFrame(columns=['Vert', 'a', 'b', 'c', 'd']) # empty
+
+    for label,(a,b,c,d) in rt_e3_verts:
+        av   = a if type(a)==int else a.evalf()
+        bv   = b if type(b)==int else b.evalf()
+        cv   = c if type(c)==int else c.evalf()
+        dv   = d if type(d)==int else d.evalf()
+        df2 = pd.DataFrame([{"Vert":label, "a":av, "b":bv, "c":cv, "d":dv}])
+        dfdec = pd.concat([dfdec, df2])
+    
+    ϕ = Symbol('ϕ')
+    for label,(a,b,c,d) in rt_e3_verts:
+        a   = a if type(a)==int else simplify(a.subs(PHI, ϕ))
+        b   = b if type(b)==int else simplify(b.subs(PHI, ϕ))
+        c   = c if type(c)==int else simplify(c.subs(PHI, ϕ))
+        d   = d if type(d)==int else simplify(d.subs(PHI, ϕ))
+        df2 = pd.DataFrame([{"Vert":label, "a":a, "b":b, "c":c, "d":d}])
+        dfalg = pd.concat([dfalg, df2])
+    
+    def simplifications():
+        nonlocal dfalg
+        
+        expr = dfalg[dfalg.Vert=='osw'].a.values[0]
+        newexpr = rt2(2)*ϕ/2
+        print(f"{expr} --> {newexpr}")
+        dfalg = dfalg.replace(expr, newexpr)
+        
+        expr = dfalg[dfalg.Vert=='osz'].d.values[0]
+        newexpr = rt2(2)/(2*ϕ)
+        print(f"{expr} --> {newexpr}")
+        dfalg = dfalg.replace(expr, newexpr)    
+    
+        expr = dfalg[dfalg.Vert == 'pyz'].d.values[0]
+        newexpr = rt2(2)*ϕ/2
+        print(f"{expr} --> {newexpr}")
+        dfalg = dfalg.replace(expr, newexpr)
+    
+        expr = dfalg[dfalg.Vert == 'tyz'].d.values[0]
+        newexpr = rt2(10)/2
+        print(f"{expr} --> {newexpr}")
+        dfalg = dfalg.replace(expr, newexpr)
+    
+        expr = dfalg[dfalg.Vert == 'stz'].d.values[0]
+        newexpr = rt2(2)
+        print(f"{expr} --> {newexpr}")
+        dfalg = dfalg.replace(expr, newexpr)
+    
+        expr = rt2(2)*(ϕ + 1)/2
+        newexpr = rt2(2)*ϕ**2/2
+        print(f"{expr} --> {newexpr}")
+        dfalg = dfalg.replace(expr, newexpr)        
+        
+    dfalg = dfalg.reset_index(drop=True)
+    dfdec = dfdec.reset_index(drop=True)
+        
+    return dfalg, dfdec
+    
 if __name__ == "__main__":
-    test21()
+    RT_alg, RT_dec = test22()
           
 
 
